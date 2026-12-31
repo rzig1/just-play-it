@@ -1,0 +1,25 @@
+# Draft: builds the checkout this file sits in. Run `makepkg -si` from packaging/.
+# To publish, replace the empty source=() with a release tarball and its sha256sums.
+pkgname=just-play-it
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Fast, keyboard-first media player built on libmpv and Qt 6'
+arch=('x86_64')
+license=('GPL-3.0-or-later' 'OFL-1.1')
+depends=('gcc-libs' 'glibc' 'mpv' 'ffmpeg' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'taglib' 'hicolor-icon-theme')
+makedepends=('cmake' 'ninja' 'pkgconf')
+optdepends=('yt-dlp: play web pages such as YouTube'
+            'intel-media-driver: hardware decoding on Intel graphics'
+            'libva-nvidia-driver: VA-API decoding on NVIDIA graphics')
+source=()
+
+build() {
+  cmake -S "$startdir/.." -B "$srcdir/build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build "$srcdir/build"
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+  install -Dm644 "$startdir/../assets/fonts/OFL.txt" "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
+}

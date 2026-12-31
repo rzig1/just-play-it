@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Just Play It
+GenericName=Media Player
+Comment=Play music, videos and network streams
+Exec=just-play-it %U
+Icon=just-play-it
+Terminal=false
+Categories=AudioVideo;Audio;Video;Player;Qt;
+Keywords=music;video;movie;stream;player;
+StartupWMClass=just-play-it
+MimeType=video/mp4;video/x-matroska;video/webm;video/x-msvideo;video/quicktime;video/mpeg;video/ogg;audio/flac;audio/mpeg;audio/x-wav;audio/ogg;audio/opus;audio/x-opus+ogg;audio/x-vorbis+ogg;audio/mp4;audio/x-mpegurl;audio/x-scpls;inode/directory;x-scheme-handler/rtsp;
+Actions=mini;
+
+[Desktop Action mini]
+Name=Open in Mini View
+Exec=just-play-it --mode mini
